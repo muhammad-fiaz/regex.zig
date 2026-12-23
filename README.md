@@ -13,9 +13,8 @@
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/regex.zig/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/muhammad-fiaz/regex.zig/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main" alt="CodeQL"></a>
 <a href="https://github.com/muhammad-fiaz/regex.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/regex.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/regex.zig/"><img src="https://hits.sh/muhammad-fiaz/regex.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A Blazing-Fast, Native Regular Expression Engine for Zig.</em></p>
 
@@ -160,10 +159,10 @@ zig fetch --save git+https://github.com/muhammad-fiaz/regex.zig.git
 
 ```zig
 .dependencies = .{
-    .regex = .{
-        .url = "https://github.com/muhammad-fiaz/regex.zig/archive/refs/tags/0.0.2.tar.gz",
-        .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
-    },
+ .regex = .{
+ .url = "https://github.com/muhammad-fiaz/regex.zig/archive/refs/tags/0.0.2.tar.gz",
+ .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
+ },
 },
 ```
 
@@ -179,9 +178,9 @@ To use a local checkout from another project:
 
 ```zig
 .dependencies = .{
-    .regex = .{
-        .path = "../regex.zig",
-    },
+ .regex = .{
+ .path = "../regex.zig",
+ },
 },
 ```
 
@@ -189,8 +188,8 @@ To use a local checkout from another project:
 
 ```zig
 const regex_dep = b.dependency("regex", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("regex", regex_dep.module("regex"));
 ```
@@ -209,23 +208,23 @@ const std = @import("std");
 const regex = @import("regex");
 
 pub fn main() !void {
-    var gpa: std.heap.DebugAllocator(.{}) = .init;
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa: std.heap.DebugAllocator(.{}) = .init;
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    // 1. Compile pattern with inline options
-    var re = try regex.compile(allocator, "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}", .{});
-    defer re.deinit();
+ // 1. Compile pattern with inline options
+ var re = try regex.compile(allocator, "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}", .{});
+ defer re.deinit();
 
-    // 2. Fast boolean match test (zero heap allocation)
-    const valid = re.isMatch("dev@example.com", .{});
-    std.debug.print("Matches: {}\n", .{valid}); // true
+ // 2. Fast boolean match test (zero heap allocation)
+ const valid = re.isMatch("dev@example.com", .{});
+ std.debug.print("Matches: {}\n", .{valid}); // true
 
-    // 3. Find first match with byte coordinate spans
-    const text = "Contact our team at support@example.com for inquiries.";
-    if (re.find(text, .{})) |m| {
-        std.debug.print("Found '{s}' at byte offset {}..{}\n", .{ m.slice, m.start, m.end });
-    }
+ // 3. Find first match with byte coordinate spans
+ const text = "Contact our team at support@example.com for inquiries.";
+ if (re.find(text, .{})) |m| {
+ std.debug.print("Found '{s}' at byte offset {}..{}\n", .{ m.slice, m.start, m.end });
+ }
 }
 ```
 
@@ -238,10 +237,10 @@ var re = try regex.compile(allocator, "(?P<host>[a-zA-Z0-9.-]+):(?P<port>\\d+)",
 defer re.deinit();
 
 if (re.captures("Connected to api.service.com:8443 securely", .{})) |caps| {
-    std.debug.print("Full match: {s}\n", .{caps.slice()});
-    std.debug.print("Host: {s}\n", .{caps.name("host").?}); // "api.service.com"
-    std.debug.print("Port: {s}\n", .{caps.name("port").?}); // "8443"
-    std.debug.print("Group 1: {s}\n", .{caps.get(1).?});    // "api.service.com"
+ std.debug.print("Full match: {s}\n", .{caps.slice()});
+ std.debug.print("Host: {s}\n", .{caps.name("host").?}); // "api.service.com"
+ std.debug.print("Port: {s}\n", .{caps.name("port").?}); // "8443"
+ std.debug.print("Group 1: {s}\n", .{caps.get(1).?}); // "api.service.com"
 }
 ```
 
@@ -275,7 +274,7 @@ defer kv_re.deinit();
 
 var it = kv_re.capturesIterator("x=10, y=20, z=30", .{});
 while (it.next()) |caps| {
-    std.debug.print("Key: {s}, Value: {s}\n", .{ caps.get(1).?, caps.get(2).? });
+ std.debug.print("Key: {s}, Value: {s}\n", .{ caps.get(1).?, caps.get(2).? });
 }
 ```
 
@@ -283,13 +282,13 @@ while (it.next()) |caps| {
 
 ```zig
 var re = try regex.compile(allocator, "^[a-z]+$", .{
-    .caseInsensitive = true,
-    .multiline = true,
-    .limits = .{
-        .maxPatternLength = 4096,
-        .maxNestingDepth = 32,
-        .maxRepetition = 500,
-    },
+ .caseInsensitive = true,
+ .multiline = true,
+ .limits = .{
+ .maxPatternLength = 4096,
+ .maxNestingDepth = 32,
+ .maxRepetition = 500,
+ },
 });
 defer re.deinit();
 ```
@@ -443,3 +442,7 @@ regex.zig/
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).

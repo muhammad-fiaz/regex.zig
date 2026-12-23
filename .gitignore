@@ -9,13 +9,9 @@ zig-out/
 zig-pkg/
 
 # Environment files
-.env
-.env.local
 .env.*.local
-.env.production
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -41,3 +37,4 @@ yarn-error.log*
 
 # Optional npm
 .npm/
+config.bat
